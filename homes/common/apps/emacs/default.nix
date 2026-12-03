@@ -5,7 +5,12 @@
   pkgs,
   lib,
   ...
-}: {
+}: let
+  criterionEnv = {
+    C_INCLUDE_PATH = "${pkgs.criterion.dev}/include";
+    LIBRARY_PATH = "${pkgs.criterion}/lib";
+  };
+in {
   imports = [
     ./ui.nix # core UI, sane defaults, font, transparency   (order 200)
     ./theme.nix # theme, modeline, icons, which-key          (order 300)
@@ -79,6 +84,12 @@
       (setq use-package-always-ensure nil)
     '';
   };
+
+  # NixOS has no /usr/include, so point the compiler (gcc in shells, clangd in
+  # the daemon) at criterion's headers. gcc turns LIBRARY_PATH into -L, so the
+  # ld wrapper also sets the rpath and `gcc t.c -lcriterion` runs as-is.
+  home.sessionVariables = criterionEnv;
+  systemd.user.sessionVariables = criterionEnv;
 
   # LSP servers must be on PATH for eglot. Since Emacs runs as a systemd
   # daemon, they need to be in home.packages (the daemon's environment),
