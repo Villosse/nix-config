@@ -63,6 +63,10 @@ ideally with a PIN.
 
 Configured in `hosts/laptop/networking.nix`.
 
+- **Wi-Fi: NetworkManager on the `iwd` backend, power save off.** On IONIS (campus 802.1X,
+  PEAP/MSCHAPv2) wpa_supplicant stalled at "EAP authentication started" after every AP roam
+  and NM looped on 25s timeouts for minutes. Revert the backend line if iwd misbehaves.
+
 - **Tailscale is enabled** with `extraSetFlags = ["--operator=lenny"]`, so `tailscale up` /
   `tailscale down` (and the first login) work **without sudo**. `down` only disconnects;
   `tailscaled` keeps running. Operator also allows `serve`/`funnel` and exit-node changes —

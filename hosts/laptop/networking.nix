@@ -7,6 +7,12 @@
   # connects normally in the background.
   systemd.services.NetworkManager-wait-online.enable = false;
 
+  # The MT7922 (mt7921e) misses EAPOL frames in power save: on IONIS every
+  # roam stalled at "EAP authentication started" until NM timed out.
+  networking.networkmanager.wifi.powersave = false;
+  # iwd roams with PMKSA caching/FT instead of a full PEAP login per AP change.
+  networking.networkmanager.wifi.backend = "iwd";
+
   services.openssh.enable = false;
 
   services.tailscale = {
