@@ -10,8 +10,8 @@
   # The MT7922 (mt7921e) misses EAPOL frames in power save: on IONIS every
   # roam stalled at "EAP authentication started" until NM timed out.
   networking.networkmanager.wifi.powersave = false;
-  # iwd roams with PMKSA caching/FT instead of a full PEAP login per AP change.
-  networking.networkmanager.wifi.backend = "iwd";
+  # Stays on wpa_supplicant: iwd failed PEAP on IONIS after roams ("EAP
+  # negotiation stopped after the Identity exchange", 4-way handshake reason 15).
 
   services.openssh.enable = false;
 

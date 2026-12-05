@@ -11,15 +11,15 @@
       "usbcore.autosuspend=1"
     ];
     loader = {
-      timeout = null;
+      # null waited at the menu forever (~29s of "loader" in systemd-analyze).
+      timeout = 3;
       efi.canTouchEfiVariables = true;
-#      efi.efiSysMountPoint = "/boot";
+      #      efi.efiSysMountPoint = "/boot";
     };
     kernel.sysctl = {
       "vm.max_map_count" = 2147483642;
     };
     tmp.cleanOnBoot = true;
-
   };
 
   systemd.services.bluetooth-unblock = {

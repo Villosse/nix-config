@@ -63,9 +63,10 @@ ideally with a PIN.
 
 Configured in `hosts/laptop/networking.nix`.
 
-- **Wi-Fi: NetworkManager on the `iwd` backend, power save off.** On IONIS (campus 802.1X,
-  PEAP/MSCHAPv2) wpa_supplicant stalled at "EAP authentication started" after every AP roam
-  and NM looped on 25s timeouts for minutes. Revert the backend line if iwd misbehaves.
+- **Wi-Fi: NetworkManager on wpa_supplicant (default backend), power save off.** On IONIS
+  (campus 802.1X, PEAP/MSCHAPv2) roams stalled at "EAP authentication started" with power
+  save on. iwd was tried and failed PEAP on IONIS after roams, so it's not used. Manage
+  Wi-Fi with `nmcli`/`nmtui` only — `iwctl` can't log into 802.1X networks.
 
 - **Tailscale is enabled** with `extraSetFlags = ["--operator=lenny"]`, so `tailscale up` /
   `tailscale down` (and the first login) work **without sudo**. `down` only disconnects;
