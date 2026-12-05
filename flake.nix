@@ -2,7 +2,7 @@
   description = "test";
   inputs = {
     nixpkgs-stable = {
-      url = "github:nixos/nixpkgs/nixos-25.11";
+      url = "github:nixos/nixpkgs/nixos-26.11";
     };
 
     nixpkgs = {
@@ -14,9 +14,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    nixvim = {
-      url = "github:Villosse/nixvim";
-    };
 
     sops-nix = {
       url = "github:Mic92/sops-nix";
@@ -47,7 +44,6 @@
       system:
         {
           ovm = inputs.ovm.packages.${system}.default;
-          nixvim = inputs.nixvim.packages.${system}.default;
           home-manager = home-manager.packages.${system}.default;
         }
         // (import ./pkgs nixpkgs.legacyPackages.${system})

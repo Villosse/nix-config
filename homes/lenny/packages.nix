@@ -5,7 +5,7 @@
   ...
 }: {
   home.packages = with pkgs; [
-    inputs.nixvim.packages.x86_64-linux.default
+    neovim # TTY editor (EDITOR=nvim), replaces the nixvim flake
     inputs.ovm.packages.x86_64-linux.default
     nodejs_24
     yarn

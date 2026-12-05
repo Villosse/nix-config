@@ -39,7 +39,7 @@ in {
               (old.postInstall or "")
               + ''
                 sed -i 's/^version = .*/version = "0.11"/' \
-                  $out/lib/ocaml/${ocaml.version}/site-lib/cudf/META
+                  ''${!outputDev}/lib/ocaml/${ocaml.version}/site-lib/cudf/META
               '';
           }))
           dose3
