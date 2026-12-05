@@ -200,16 +200,19 @@ Overlap is avoided on purpose (every skill description sits in context and compe
 trigger at random): avsm's catch-all `ocaml` is left out in favour of our `ocaml-dev`, and
 there is no own "lean code" skill because ponytail covers it.
 
-**Plugins: ponytail is installed globally** via `plugins.ponytail` (pinned
-`DietrichGebert/ponytail`). On Claude Code ≥ 2.1.157 home-manager links each plugin as
-`~/.claude/skills/<name>/` (a personal plugin), so like skills it never touches
-`settings.json`. Its hooks run with `node` (nodejs is in `homes/lenny/packages.nix`). Don't
-also install it via `/plugin install` in a project, or it loads twice. Other plugins
-the same way: `local-lsp` (ours, generated in the module: ocamllsp, nixd, clangd,
+**Plugins live in `~/.claude/skills/<name>/`** (personal plugins), so like skills they
+never touch `settings.json`. Two ways in: `programs.claude-code.plugins` wraps a plugin in
+a directory of symlinks to its source, and Claude Code then rejects any path the manifest
+names (hooks, agents) with "Path escapes plugin directory". So **ponytail and egm are linked
+straight to their pinned source with `home.file`**. Use that for any plugin whose
+`plugin.json` lists files; `plugins.<name>` is fine for the rest. Check with
+`claude plugin list`. Ponytail's hooks run with `node` (nodejs is in
+`homes/lenny/packages.nix`). Don't also install a plugin via `/plugin install`, or it
+loads twice. Via `plugins.<name>`: `local-lsp` (ours, generated in the module: ocamllsp, nixd, clangd,
 pyright, tinymist, coq-lsp by bare name so dev shells / opam switches win), `guard`
 (ours: a Bash PreToolUse hook, `danger-guard.sh`, blocking sudo, `rm -rf /`, curl|sh,
 force-push, mkfs, dd — a speed bump, not a boundary), `claude-md-management` (pinned
-`anthropics/claude-plugins-official`), `egm` (Google's spec → fresh-eyes review loop) and
+`anthropics/claude-plugins-official`) and
 `humanizer` (prose cleanup). The `claude-statusline` command (model, context, 5h/7d usage)
 is installed, but a plugin can't set the status line, so it's wired by hand in the
 unmanaged `~/.claude/settings.json`.

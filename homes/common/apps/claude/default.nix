@@ -172,6 +172,33 @@
 in {
   home.packages = [statusline];
 
+  # Plugins whose manifest names files by path (hooks, agents) can't go through
+  # `programs.claude-code.plugins`: it wraps each plugin in a directory of
+  # symlinks to the source, and Claude Code rejects those paths with "Path
+  # escapes plugin directory". Linking the source directory itself keeps every
+  # path inside the plugin. Same place, ~/.claude/skills/<name>, so it's still
+  # loaded as a personal plugin.
+  home.file = {
+    # Ponytail (MIT): lazy-senior "smallest complete change" mode, on in every
+    # session. Its hooks need `node` (nodejs in home.packages).
+    ".claude/skills/ponytail".source = pkgs.fetchFromGitHub {
+      owner = "DietrichGebert";
+      repo = "ponytail";
+      rev = "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10"; # v5.3.3
+      hash = "sha256-5m6JW3U6EMYUg4YVLh7nRRTWGY3shrFQ0wK0bediVFc=";
+    };
+
+    # EGM (Apache-2.0): /egm-brainstorm -> /egm-draft -> /egm-review, a spec
+    # written with context then reviewed by subagents that never saw the chat.
+    # No hooks, only skills and agents.
+    ".claude/skills/egm".source = pkgs.fetchFromGitHub {
+      owner = "google";
+      repo = "elephant-goldfish-model";
+      rev = "d35a61db814c81aa8714aee0087464867e1b9981";
+      hash = "sha256-H41PmgnhIl0CWUJNXm/D86mPPRtRq+LIvLeYqFnNXdk=";
+    };
+  };
+
   programs.claude-code = {
     enable = true;
     # Own skills last, so they win on a name clash.
@@ -179,14 +206,7 @@ in {
 
     # Linked as ~/.claude/skills/<name>/ and loaded as a personal plugin
     # (skills, commands, hooks), like the skills above: settings.json stays
-    # untouched. Ponytail (MIT): lazy-senior "smallest complete change" mode,
-    # on in every session. Its hooks need `node` (nodejs in home.packages).
-    plugins.ponytail = pkgs.fetchFromGitHub {
-      owner = "DietrichGebert";
-      repo = "ponytail";
-      rev = "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10"; # v5.3.3
-      hash = "sha256-5m6JW3U6EMYUg4YVLh7nRRTWGY3shrFQ0wK0bediVFc=";
-    };
+    # untouched. Ponytail and EGM are linked by hand below instead.
 
     plugins.local-lsp = lspPlugin;
 
@@ -195,16 +215,6 @@ in {
     plugins.claude-md-management = "${officialPlugins}/plugins/claude-md-management";
 
     plugins.guard = guardPlugin;
-
-    # EGM (Apache-2.0): /egm-brainstorm -> /egm-draft -> /egm-review, a spec
-    # written with context then reviewed by subagents that never saw the chat.
-    # No hooks, only skills and agents.
-    plugins.egm = pkgs.fetchFromGitHub {
-      owner = "google";
-      repo = "elephant-goldfish-model";
-      rev = "d35a61db814c81aa8714aee0087464867e1b9981";
-      hash = "sha256-H41PmgnhIl0CWUJNXm/D86mPPRtRq+LIvLeYqFnNXdk=";
-    };
 
     # Humanizer (MIT): one skill that strips AI tells from prose (READMEs,
     # commit bodies, mails). No hooks.
