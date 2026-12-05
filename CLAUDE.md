@@ -204,7 +204,15 @@ there is no own "lean code" skill because ponytail covers it.
 `DietrichGebert/ponytail`). On Claude Code ≥ 2.1.157 home-manager links each plugin as
 `~/.claude/skills/<name>/` (a personal plugin), so like skills it never touches
 `settings.json`. Its hooks run with `node` (nodejs is in `homes/lenny/packages.nix`). Don't
-also install it via `/plugin install` in a project, or it loads twice.
+also install it via `/plugin install` in a project, or it loads twice. Other plugins
+the same way: `local-lsp` (ours, generated in the module: ocamllsp, nixd, clangd,
+pyright, tinymist, coq-lsp by bare name so dev shells / opam switches win), `guard`
+(ours: a Bash PreToolUse hook, `danger-guard.sh`, blocking sudo, `rm -rf /`, curl|sh,
+force-push, mkfs, dd — a speed bump, not a boundary), `claude-md-management` (pinned
+`anthropics/claude-plugins-official`), `egm` (Google's spec → fresh-eyes review loop) and
+`humanizer` (prose cleanup). The `claude-statusline` command (model, context, 5h/7d usage)
+is installed, but a plugin can't set the status line, so it's wired by hand in the
+unmanaged `~/.claude/settings.json`.
 
 **Everything else is deliberately unset.** The module can also manage `settings`
 (`~/.claude/settings.json`), `context` (`~/.claude/CLAUDE.md`),
