@@ -196,8 +196,18 @@ store symlink. Upstream skills are cherry-picked from pinned `fetchFromGitHub` s
 the same module (`avsm/ocaml-claude-marketplace`, `obra/superpowers`) — read a skill before
 adding it to a `pick` list, and bump `rev` + `hash` together to update.
 
+Overlap is avoided on purpose (every skill description sits in context and competing ones
+trigger at random): avsm's catch-all `ocaml` is left out in favour of our `ocaml-dev`, and
+there is no own "lean code" skill because ponytail covers it.
+
+**Plugins: ponytail is installed globally** via `plugins.ponytail` (pinned
+`DietrichGebert/ponytail`). On Claude Code ≥ 2.1.157 home-manager links each plugin as
+`~/.claude/skills/<name>/` (a personal plugin), so like skills it never touches
+`settings.json`. Its hooks run with `node` (nodejs is in `homes/lenny/packages.nix`). Don't
+also install it via `/plugin install` in a project, or it loads twice.
+
 **Everything else is deliberately unset.** The module can also manage `settings`
-(`~/.claude/settings.json`), `context` (`~/.claude/CLAUDE.md`), `plugins`,
+(`~/.claude/settings.json`), `context` (`~/.claude/CLAUDE.md`),
 `mcpServers` and `lspServers` — but each deploys a read-only store symlink into `~/.claude`,
 which the CLI writes to itself (`/config`, memory, credentials, session state). Two
 consequences if you turn them on: the switch fails on any pre-existing unmanaged file
