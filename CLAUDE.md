@@ -54,10 +54,18 @@ Check it again with:
 journalctl -b -o short-monotonic | grep -iE 'password query|cryptroot'
 ```
 
-Options if it ever needs to be faster (none applied): lower the PBKDF cost via
-`cryptsetup luksConvertKey` (weakens brute-force resistance — not recommended), or
-enroll the TPM2 (`/dev/tpm0` exists) with `systemd-cryptenroll --tpm2-device=auto`,
-ideally with a PIN.
+**Secure Boot + TPM unlock** (`hosts/laptop/bootloader.nix`): lanzaboote signs the UKIs with
+sbctl keys in `/var/lib/sbctl` (enrolled with `--microsoft`, needed for Windows and the
+NVIDIA option ROM). `measuredBoot` rebuilds a systemd-pcrlock policy (PCRs 0/4/7) at each
+switch, and cryptroot unlocks from the TPM with **no PIN** (deliberate choice); the
+passphrase stays as fallback. The policy lives in a TPM NV index that can only be rewritten
+while the *old* policy still matches (its auto recovery PIN is sealed the same way), so
+after a firmware update or any Secure Boot key change a switch fails with
+"Failed to submit AuthorizeNV policy". Fix: `systemd-pcrlock remove-policy`
+(`/run/current-system/systemd/lib/systemd/`), `nixos-rebuild boot`, then
+`systemd-cryptenroll --wipe-slot=tpm2 --tpm2-device=auto --tpm2-pcrlock=/var/lib/systemd/pcrlock.json`
+on the LUKS device. Windows is no longer in the systemd-boot
+menu (lanzaboote ignores `systemd-boot.windows`); boot it from the firmware boot menu.
 
 ## Networking / Tailscale
 
