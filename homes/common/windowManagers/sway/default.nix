@@ -274,7 +274,7 @@ in {
       # Workspace assignments
       assign [app_id="firefox"] workspace number 2
       assign [app_id="qutebrowser"] workspace number 2
-      assign [app_id="Discord"] workspace number 4
+      assign [app_id="(?i)^discord$"] workspace number 3
 
       # Gestures
       bindgesture swipe:right workspace prev
