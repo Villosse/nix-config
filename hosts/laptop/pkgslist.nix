@@ -1,15 +1,7 @@
-{
-  inputs,
-  pkgs,
-  ...
-}: {
-  # List System Programs
+{pkgs, ...}: {
+  # Laptop-only system programs; the basics (git, curl, vim, btop...) are in
+  # hosts/common/configuration.nix.
   environment.systemPackages = with pkgs; [
-    #Get things online
-    wget
-    curl
-    git
-
     #Build tools
     cmake
     pkg-config
@@ -34,12 +26,10 @@
     fd
 
     # Terminal utils
-    btop
     lsd
     fastfetch
     tree
     ripgrep
-    vim
 
     # User apps
     pavucontrol

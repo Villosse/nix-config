@@ -1,7 +1,6 @@
 {
   pkgs,
   inputs,
-  ovm,
   ...
 }: {
   home.packages = with pkgs; [

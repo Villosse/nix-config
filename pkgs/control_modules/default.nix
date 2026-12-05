@@ -5,7 +5,7 @@
 }:
 with pkgs;
   stdenv.mkDerivation {
-    name = "memory_controller";
+    name = "control_modules";
 
     src = ./.;
 

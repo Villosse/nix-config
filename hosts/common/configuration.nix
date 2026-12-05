@@ -1,6 +1,7 @@
 {
   pkgs,
   outputs,
+  username,
   ...
 }: {
   nixpkgs = {
@@ -20,7 +21,7 @@
     "flakes"
   ];
 
-  nix.settings.trusted-users = ["root" "lenny"];
+  nix.settings.trusted-users = ["root" username];
 
   nix.settings.extra-substituters = [
     "https://nix-community.cachix.org/"
@@ -62,7 +63,7 @@
   environment.shells = with pkgs; [bash zsh];
 
   environment.variables = {
-    TERMINAL = "alacritty";
+    TERMINAL = "rio";
     EDITOR = "vim";
     VISUAL = "vim";
     NIXPKGS_ALLOW_UNFREE = "1";

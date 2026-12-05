@@ -1,5 +1,4 @@
 {
-  pkgs,
   outputs,
   inputs,
   username,
@@ -17,29 +16,30 @@
 
       ../common/scripts
 
-      ../common/apps/emacs
-      ../common/apps/git
-      ../common/apps/cava
-      ../common/apps/fzf
-      ../common/apps/rio
+      # Shell & CLI
       ../common/apps/bash
-      ../common/apps/claude
-      ../common/apps/antigravity
       ../common/apps/zsh
       ../common/apps/direnv
+      ../common/apps/fzf
+      ../common/apps/git
       ../common/apps/ssh
+      ../common/apps/cava
 
-      ../common/launchers/bemenu
+      # Editors, AI & languages
+      ../common/apps/emacs
+      ../common/apps/claude
+      ../common/apps/antigravity
+      ../common/apps/ocaml
+      ../common/apps/rocq
 
-      ../common/notifications/swaync
-
+      # Desktop
+      ../common/apps/rio
       ../common/windowManagers/sway
-
+      ../common/launchers/bemenu
+      ../common/notifications/swaync
       ../common/widgets/gtk
       ../common/widgets/quickshell
       ../common/widgets/wlogout
-      ../common/apps/ocaml
-      ../common/apps/rocq
     ]
     ++ (builtins.attrValues outputs.homeManagerModules);
 

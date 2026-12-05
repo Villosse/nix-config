@@ -1,21 +1,14 @@
 {
   inputs,
   outputs,
-  ...
+  username,
+  stateVersion,
 }: {
-  laptop = let
-    username = "lenny";
-    stateVersion = "25.05";
-  in
-    inputs.nixpkgs.lib.nixosSystem {
-      specialArgs = {
-        inherit inputs outputs;
-        stateVersion = stateVersion;
-        username = username;
-      };
-      modules = [
-        ./laptop
-        ./configuration.nix
-      ];
-    };
+  laptop = inputs.nixpkgs.lib.nixosSystem {
+    specialArgs = {inherit inputs outputs username stateVersion;};
+    modules = [
+      ./laptop
+      ./common/configuration.nix
+    ];
+  };
 }

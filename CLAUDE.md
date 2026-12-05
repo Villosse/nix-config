@@ -28,7 +28,8 @@ systemctl --user restart <service>
 This is a Nix flake managing both NixOS system configs (`nixosConfigurations`) and home-manager configs (`homeConfigurations`) for a single user (lenny) on a laptop.
 
 - `flake.nix` — entry point, wires inputs (nixpkgs unstable + stable, home-manager, sops-nix, lanzaboote, ovm) and outputs
-- `hosts/` — NixOS system configurations (hardware, kernel, system packages)
+  and defines `username` / `stateVersion` once, passed to both `hosts/` and `homes/`
+- `hosts/` — NixOS system configurations (hardware, kernel, system packages); `hosts/common/configuration.nix` is the base shared by every host (nix settings, caches, core packages), `hosts/laptop/` the machine itself
 - `homes/` — home-manager configurations per user/machine
   - `homes/common/` — shared modules: apps, windowManagers, widgets, scripts. Only some are imported by the profile; the rest (alacritty, ghostty, hyprland, i3, polybar, waybar, rofi, dunst, mako, …) are kept deliberately so the setup can be switched — they are not dead code. Same for unimported host modules (`hosts/common/system/grub`) and opt-in modules (`natHotspot`, `misc.git`).
   - `homes/lenny/` — the user profile, imports from common; `homes/lenny/displays.nix` holds the machine-specific bits (display ports, scale, wallpaper, lockscreen, Fn keys) via the `windowManager` option

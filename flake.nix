@@ -1,5 +1,5 @@
 {
-  description = "test";
+  description = "NixOS + home-manager config for lenny's laptop";
   inputs = {
     nixpkgs-stable = {
       url = "github:nixos/nixpkgs/nixos-26.11";
@@ -13,7 +13,6 @@
       url = "github:nix-community/home-manager/master";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-
 
     sops-nix = {
       url = "github:Mic92/sops-nix";
@@ -39,6 +38,9 @@
     forAllSystems = nixpkgs.lib.genAttrs [
       "x86_64-linux"
     ];
+    # Shared by hosts/ and homes/.
+    username = "lenny";
+    stateVersion = "25.05";
   in {
     packages = forAllSystems (
       system:
@@ -55,9 +57,15 @@
 
     homeManagerModules = import ./modules/home-manager;
 
-    nixosConfigurations = import ./hosts {inherit (self) inputs outputs;};
+    nixosConfigurations = import ./hosts {
+      inherit (self) inputs outputs;
+      inherit username stateVersion;
+    };
 
-    homeConfigurations = import ./homes {inherit (self) inputs outputs;};
+    homeConfigurations = import ./homes {
+      inherit (self) inputs outputs;
+      inherit username stateVersion;
+    };
 
     formatter = forAllSystems (system: nixpkgs.legacyPackages.${system}.alejandra);
   };
