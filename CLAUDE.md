@@ -158,22 +158,25 @@ the whole session, so chat keeps failing until that cache clears).
 Unlocking manual model selection requires Copilot Pro/Pro+/Enterprise. Inline completion
 and NES are unaffected by the restriction and work fully on the student plan.
 
-**If explicit Gemini/Claude model choice is wanted later**, these are in nixpkgs-unstable
-(none currently installed):
+**Better models: `agent-shell` (installed, `ai.nix`).** `C-c a` opens a chat/agent buffer
+with Claude Code (through `claude-agent-acp`, which uses the Claude subscription login) or
+Antigravity (`agy acp`, Google login). Both speak ACP, so you need no API key and no
+vterm. `agent-shell-antigravity-acp-command` is set to `("agy" "acp")` because the
+package's default expects a separate `agy_acp_server.par` binary. Copilot still handles
+inline completion and NES.
+
+Other options in nixpkgs-unstable (not installed):
 
 - `gptel` — backends for Anthropic, Gemini, OpenAI, Ollama, Kagi, Bedrock, plus
   `gptel-gh.el` (a Copilot backend, which would hit the same `auto`-only entitlement, so
   it is not a workaround). Per-buffer/per-request model choice.
-- `claude-code` — wraps the Claude Code CLI in a vterm buffer (needs `vterm`;
-  `projectile` is already installed via `vcs.nix`).
 - `aidermacs` — Emacs frontend to `aider`, multi-file agentic edits.
 - `ellama` — Ollama, fully local.
 
 **Billing gotcha worth remembering:** a Claude Pro/Max or Gemini Advanced *chat*
 subscription is NOT API access. `gptel` needs an API key from console.anthropic.com or
-aistudio.google.com, billed separately. Two no-extra-cost routes: the Google AI Studio
-**free** Gemini API tier (no card), or `claude-code`, which runs on an existing Claude
-Pro/Max subscription with no key. Any API key belongs in sops (`sops-nix` is already wired
+aistudio.google.com, billed separately. The no-extra-cost routes are agent-shell's two agents
+(above) or the Google AI Studio **free** Gemini API tier (no card). Any API key belongs in sops (`sops-nix` is already wired
 here — see the mu4e mail secret for the pattern), never in the repo.
 
 After editing config: `home-manager switch` then `systemctl --user restart emacs` (the `X-Restart-Triggers` on the unit does not reliably restart user services under home-manager — "Keeping old units" — so restart it yourself). Frame hooks only apply to frames created after the restart, so reopen your Emacs frame.

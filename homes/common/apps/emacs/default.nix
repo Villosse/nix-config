@@ -17,7 +17,7 @@ in {
     ./completion.nix # vertico family + corfu + cape          (order 500)
     ./editing.nix # expand-region, avy                        (order 500)
     ./vcs.nix # magit, projectile                             (order 500)
-    ./ai.nix # copilot + copilot-chat                         (order 500)
+    ./ai.nix # copilot + agent-shell (Claude Code, Antigravity) (order 500)
     ./lsp.nix # eglot + language modes                        (order 500)
     ./mail.nix # mu4e mail UI                                 (order 500)
     ./envrc.nix # per-buffer direnv environments              (order 900)

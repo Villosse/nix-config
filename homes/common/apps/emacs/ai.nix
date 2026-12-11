@@ -6,11 +6,24 @@
 # 'copilot-chat)', so installing both makes load order decide the winner (which
 # is what the old load-path hack here was fighting). Pick one -- this is the
 # bundled one, which stays version-locked to copilot.el.
-{lib, ...}: {
+#
+# agent-shell: Claude Code and Antigravity (Gemini) as chat/agent buffers over
+# ACP, for better models than the student plan's Copilot `auto'. Both reuse the
+# CLIs' own logins (Claude subscription / Google account), so no API keys.
+{
+  pkgs,
+  lib,
+  ...
+}: {
   programs.emacs.extraPackages = epkgs:
     with epkgs; [
       copilot # inline completion + Next Edit Suggestions + chat
+      agent-shell # Claude Code / Antigravity agents over ACP
     ];
+
+  # ACP adapter for Claude Code; must be on the daemon's PATH. `agy' (Antigravity)
+  # comes from homes/common/apps/antigravity.
+  home.packages = [pkgs.claude-agent-acp];
 
   programs.emacs.extraConfig = lib.mkOrder 500 ''
     ;;; GitHub Copilot ------------------------------------------------------------
@@ -57,5 +70,25 @@
                  copilot-chat
                  copilot-chat-display
                  copilot-chat-select-model))
+
+    ;;; agent-shell ---------------------------------------------------------------
+    ;; `C-c a' picks Claude Code or Antigravity. Both default to login auth.
+    (use-package agent-shell
+      :bind ("C-c a" . agent-shell)
+      :custom
+      ;; agy ships its ACP server as a subcommand; agent-shell's default expects
+      ;; a separate `agy_acp_server.par' binary that nixpkgs doesn't provide.
+      (agent-shell-antigravity-acp-command '("agy" "acp"))
+      (agent-shell-agent-configs
+       '(agent-shell-anthropic-make-claude-code-config
+         agent-shell-antigravity-make-agent-config))
+      ;; Hide "temp shell" / "Downloads shell": started outside the project, the
+      ;; agent misses its CLAUDE.md and goes searching ~ for what you asked about.
+      ;; Every shell now starts at the current project root.
+      (agent-shell-session-choices-function
+       (lambda (choices)
+         (seq-remove (lambda (choice)
+                       (memq (cdr choice) '(:downloads-shell :temp-shell)))
+                     choices))))
   '';
 }
