@@ -81,6 +81,10 @@ Configured in `hosts/laptop/networking.nix`.
   `tailscale down` (and the first login) work **without sudo**. `down` only disconnects;
   `tailscaled` keeps running. Operator also allows `serve`/`funnel` and exit-node changes —
   keep Funnel disabled in the tailnet policy unless needed.
+- **DNS goes through systemd-resolved** (NetworkManager uses it automatically). Without it,
+  tailscaled rewrote `/etc/resolv.conf` via openresolv to `100.100.100.100` and lookups
+  timed out after network changes. Now Tailscale only claims `ts.abe.lc` (split DNS);
+  check with `resolvectl status`.
 - **`openFirewall = false` on purpose** (written out explicitly). NAT traversal works through
   the stateful firewall without opening UDP 41641, and on a laptop the upstream NAT matters
   more. Flip it to `true` only if `tailscale status` shows peers stuck on `relay "..."`.

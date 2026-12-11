@@ -13,6 +13,11 @@
   # Stays on wpa_supplicant: iwd failed PEAP on IONIS after roams ("EAP
   # negotiation stopped after the Identity exchange", 4-way handshake reason 15).
 
+  # Without resolved, tailscaled overwrites resolv.conf with 100.100.100.100 and
+  # forwards everything to the resolvers it saw at `up`, which go stale (slow
+  # timeouts) after a network change. With resolved it only claims ts.abe.lc.
+  services.resolved.enable = true;
+
   services.openssh.enable = false;
 
   services.tailscale = {
