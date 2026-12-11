@@ -65,8 +65,12 @@ after a firmware update or any Secure Boot key change a switch fails with
 "Failed to submit AuthorizeNV policy". Fix: `systemd-pcrlock remove-policy`
 (`/run/current-system/systemd/lib/systemd/`), `nixos-rebuild boot`, then
 `systemd-cryptenroll --wipe-slot=tpm2 --tpm2-device=auto --tpm2-pcrlock=/var/lib/systemd/pcrlock.json`
-on the LUKS device. Windows is no longer in the systemd-boot
-menu (lanzaboote ignores `systemd-boot.windows`); boot it from the firmware boot menu.
+on the LUKS device. Windows has its own disk and ESP; lanzaboote ignores
+`systemd-boot.windows` (its EFI shell is unsigned, Secure Boot refuses it with "shell.efi not
+permitted"). Instead the `windowsBootEntry` activation script copies `EFI/Microsoft` from the
+Windows ESP (by UUID `C2EB-CEE0`) onto `/boot` at each switch, so systemd-boot auto-detects it as
+`auto-windows`: `systemctl reboot --boot-loader-entry=auto-windows` boots it once. Never
+use `/dev/nvme0n1`/`nvme1n1` in config — the two disks swap names between boots.
 
 ## Networking / Tailscale
 

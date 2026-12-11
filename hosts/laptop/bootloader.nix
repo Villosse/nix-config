@@ -21,8 +21,19 @@
       pcrs = [0 4 7];
     };
   };
-  # Windows (own ESP on nvme1n1p1) is no longer in this menu: lanzaboote ignores
-  # systemd-boot.windows, whose EFI shell wouldn't be signed anyway. Boot it from the firmware menu.
+  # Windows has its own ESP on the other disk, and lanzaboote ignores systemd-boot.windows
+  # (its EFI shell isn't signed). Instead, copy the Microsoft-signed bootloader onto our ESP
+  # at each switch: systemd-boot auto-detects it (`auto-windows`).
+  # By UUID because the nvme0n1/nvme1n1 names swap between boots. Skipped at boot, where
+  # activation runs before /boot is mounted. Subshell: a trap here would leak into activate.
+  system.activationScripts.windowsBootEntry = ''
+    if ${pkgs.util-linux}/bin/mountpoint -q /boot && [ -e /dev/disk/by-uuid/C2EB-CEE0 ]; then (
+      tmp=$(mktemp -d)
+      trap '${pkgs.util-linux}/bin/umount "$tmp"; rmdir "$tmp"' EXIT
+      ${pkgs.util-linux}/bin/mount -o ro /dev/disk/by-uuid/C2EB-CEE0 "$tmp" # Windows ESP
+      ${pkgs.rsync}/bin/rsync -r --delete "$tmp/EFI/Microsoft/" /boot/EFI/Microsoft/
+    ) fi
+  '';
   boot.loader.efi.canTouchEfiVariables = true;
 
   # Unlock cryptroot with the TPM, no PIN; the passphrase stays as fallback.
