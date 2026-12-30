@@ -16,5 +16,8 @@
     discord
     showmethekey
     appimage-run
+    glab
+    sops
+    age-plugin-yubikey # YubiKey as a sops recipient (.sops.yaml)
   ];
 }

@@ -15,6 +15,7 @@
       ./networking.nix
       ./portals.nix
       ./bootloader.nix
+      ./yubikey.nix
       ../common/system/sddm
       ../common/system/pipewire
       ../common/system/plymouth

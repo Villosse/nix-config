@@ -3,8 +3,11 @@
 # Any secret file matching `path_regex` is encrypted to these key(s).
 keys:
   - &lenny_laptop age1xcrtfuglw5ulr72w4p9nt30rwqc3kfd25yfxagzvnpus3v9fmqcqr7nlvl
+  # YubiKey 5C NFC (age-plugin-yubikey, PIV slot 1): decrypts by hand on any machine.
+  - &yubikey age1yubikey1q0fc60mrywkzd55rkdlqu4rqgje7gzf3dgy7kve4c28gzskq6c9eudldg7w
 creation_rules:
   - path_regex: secrets/[^/]+\.yaml$
     key_groups:
       - age:
           - *lenny_laptop
+          - *yubikey
